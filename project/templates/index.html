@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ODDSCAST — Sports Outcome Predictor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-mark">▲</span>
+      <span class="brand-name">ODDSCAST</span>
+    </div>
+    <div class="masthead-meta">
+      <span class="kicker">Vol. 01</span>
+      <span class="kicker">Predictive Sports Analytics</span>
+      <span class="kicker" id="dateStamp"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="overline">Match Outcome Forecasting · Powered by Gradient-Boosted Odds</p>
+    <h1 class="hero-title">
+      The bookmaker's <em>edge</em>,<br/>
+      decoded by a model.
+    </h1>
+    <p class="hero-sub">
+      Drop in the decimal odds for any match across five sports. Our classifier extracts the
+      implied probabilities, strips the bookmaker margin, and forecasts the most likely outcome —
+      side-by-side with the market's own implied view.
+    </p>
+  </section>
+
+  <!-- PREDICTOR -->
+  <section class="predictor-section">
+    <div class="section-label">
+      <span class="num">01</span>
+      <span class="title">The Forecast</span>
+    </div>
+
+    <div class="predictor-grid">
+      <form id="predictForm" class="predictor-form">
+        <div class="field">
+          <label for="sport">Sport</label>
+          <div class="sport-tabs" id="sportTabs">
+            <button type="button" class="sport-tab active" data-sport="Football">Football</button>
+            <button type="button" class="sport-tab" data-sport="Basketball">Basketball</button>
+            <button type="button" class="sport-tab" data-sport="Baseball">Baseball</button>
+            <button type="button" class="sport-tab" data-sport="Hockey">Hockey</button>
+            <button type="button" class="sport-tab" data-sport="Tennis">Tennis</button>
+          </div>
+          <input type="hidden" id="sport" name="sport" value="Football" />
+        </div>
+
+        <div class="odds-row">
+          <div class="field">
+            <label for="home_odds">Home Odds</label>
+            <input type="number" id="home_odds" step="0.01" min="1.01" max="50" value="1.85" required />
+            <span class="hint">Decimal</span>
+          </div>
+          <div class="field">
+            <label for="draw_odds">Draw Odds</label>
+            <input type="number" id="draw_odds" step="0.01" min="1.01" max="50" value="3.20" />
+            <span class="hint" id="drawHint">Decimal</span>
+          </div>
+          <div class="field">
+            <label for="away_odds">Away Odds</label>
+            <input type="number" id="away_odds" step="0.01" min="1.01" max="50" value="3.40" required />
+            <span class="hint">Decimal</span>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <span>Run Forecast</span>
+          <span class="arrow">→</span>
+        </button>
+      </form>
+
+      <div class="prediction-card" id="predictionCard">
+        <div class="card-empty">
+          <div class="empty-mark">◇</div>
+          <p>Enter odds and run the forecast.<br/>The model output will appear here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="section-label">
+      <span class="num">02</span>
+      <span class="title">The Data Beneath</span>
+    </div>
+
+    <div class="stats-grid" id="statsGrid">
+      <!-- populated by JS -->
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section class="models-section">
+    <div class="section-label">
+      <span class="num">03</span>
+      <span class="title">Model Performance</span>
+    </div>
+    <div class="models-board" id="modelsBoard">
+      <!-- populated by JS -->
+    </div>
+
+    <p class="footnote">
+      Test accuracies on a stratified 20% hold-out (n ≈ 274 matches). Baselines: the dataset's own
+      <code>Predicted_Winner</code> column, and the naïve strategy of always picking the favorite
+      by lowest odds. The ML models' modest edge is realistic — odds already encode a large share
+      of the predictable signal, and this dataset is intentionally noisy.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>ODDSCAST · ML Classifier on 1,369 matches across 5 sports</span>
+    <span>Built with Flask + scikit-learn</span>
+  </div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

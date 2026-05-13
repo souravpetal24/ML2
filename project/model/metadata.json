@@ -1,0 +1,41 @@
+{
+  "best_model": "Logistic Regression",
+  "test_accuracy": 0.4197080291970803,
+  "baseline_dataset_prediction": 0.4397370343316289,
+  "baseline_favorite_pick": 0.42731921110299487,
+  "all_results": {
+    "Logistic Regression": 0.4197080291970803,
+    "Random Forest": 0.4124087591240876,
+    "Gradient Boosting": 0.4197080291970803
+  },
+  "feature_columns": [
+    "Home_Team_Odds",
+    "Away_Team_Odds",
+    "Draw_Odds",
+    "imp_home",
+    "imp_away",
+    "imp_draw",
+    "overround",
+    "prob_home",
+    "prob_away",
+    "prob_draw",
+    "fav_gap",
+    "sport_Basketball",
+    "sport_Baseball",
+    "sport_Tennis",
+    "sport_Hockey",
+    "sport_Football"
+  ],
+  "sports": [
+    "Basketball",
+    "Baseball",
+    "Tennis",
+    "Hockey",
+    "Football"
+  ],
+  "class_labels": {
+    "0": "Home Win",
+    "1": "Away Win",
+    "2": "Draw"
+  }
+}
